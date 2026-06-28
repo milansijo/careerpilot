@@ -5,3 +5,7 @@ backgroundColor="#1a1a3e"
 secondaryBackgroundColor="#24243e"
 textColor="#e0e0ff"
 font="sans serif"
+
+[server]
+enableCORS = false
+enableXsrfProtection = false
