@@ -1,86 +1,116 @@
-# careerpilot
+# 🚀 CareerPilot AI — Your Multi-Agent Career Mentor
 
-Simple ReAct agent
-Agent generated with `agents-cli` version `0.5.0`
+CareerPilot AI is a modern, polished web application that acts as your personal AI-powered career mentor. By analyzing your resume and comparing it against your desired target profession, CareerPilot AI maps out your exact weekly study plan, resources, and next steps to land the job.
 
-## Project Structure
-
-```
-careerpilot/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
-```
-
-> 💡 **Tip:** Use [Gemini CLI](https://github.com/google-gemini/gemini-cli) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
-
-## Requirements
-
-Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
-
-
-## Quick Start
-
-Install `agents-cli` and its skills if not already installed:
-
-```bash
-uvx google-agents-cli setup
-```
-
-Install required packages:
-
-```bash
-agents-cli install
-```
-
-Test the agent with a local web server:
-
-```bash
-agents-cli playground
-```
-
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
+It uses a highly cooperative, sequential multi-agent workflow powered by the **Google Agent Development Kit (ADK)**, **Gemini**, and **Streamlit**.
 
 ---
 
-## Development
+## 🗺️ Agent Workflow & Architecture
 
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
+The backend coordinates a sequence of dedicated AI agents, passing structured outputs down the line:
 
-## Deployment
-
-```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
+```mermaid
+graph TD
+    User([User Resume & Target Career]) --> Validator[🔍 Career Validator Agent]
+    Validator -- Valid --> Analyzer[📄 Resume Analyzer Agent]
+    Validator -- Invalid --> Error[❌ Halt & Report Error]
+    Analyzer --> Gap[⚡ Skill Gap Agent]
+    Gap --> Recommender[📚 Course Recommender Agent]
+    Recommender --> Roadmap[🗺️ Roadmap Generator Agent]
+    Roadmap --> Summarizer[✨ Planner Summarizer Agent]
+    Summarizer --> Output([🚀 Personalized Career Plan & PDF])
 ```
 
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
+1. **Career Validator Agent**: Ensures the user's input represents a real, valid profession (rejecting invalid/joke careers like "Superhero" early).
+2. **Resume Analyzer Agent**: Parses the uploaded PDF to identify current skills, projects, and education.
+3. **Skill Gap Agent**: Cross-references the parsed resume with target career industry standards.
+4. **Course Recommender Agent**: Identifies specific free or affordable learning resources for missing skills.
+5. **Roadmap Generator Agent**: Designs a logical, week-by-week progress path with milestone objectives.
+6. **Planner Summarizer Agent**: Consolidates all data into a polished, encouraging Markdown document.
 
-## Observability
+---
 
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
+## ✨ Features
+
+- **Double-Agent Safeguard**: Pre-validates user inputs with LLM validation.
+- **Smart Parsing**: Automated extraction of text content from PDF files.
+- **Tailored Roadmap**: Real week-by-week milestones including free platforms (Coursera, YouTube, freeCodeCamp) and a final capstone project.
+- **Interactive UI**: Responsive and clean dark-themed Streamlit UI.
+- **PDF Generation**: Live rendering of your generated career plan to a styled PDF using `xhtml2pdf`.
+- **Security Hardened**: Path injection protection on file parsing and zero exposure of internal APIs.
+
+---
+
+## 📁 Project Structure
+
+```text
+careerpilot/
+├── .streamlit/
+│   └── config.toml            # Custom dark UI styling theme
+├── app/
+│   ├── .env.example           # Secure template environment config
+│   ├── agent.py               # Root pipeline agent & validator agent
+│   └── tools.py               # PDF parser tool (with path injection protection)
+├── tests/
+│   ├── eval/                  # Agent evaluation datasets and configs
+│   ├── integration/           # Pipeline tests
+│   └── unit/                  # Unit tests
+├── Dockerfile                 # Multi-stage Docker config for Streamlit
+├── pyproject.toml             # Project dependency manifest
+└── streamlit_app.py           # Streamlit Web App entrypoint
+```
+
+---
+
+## 🛠️ Local Development & Installation
+
+### Prerequisites
+Make sure you have [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, which handles dependencies automatically.
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/YOUR_USERNAME/careerpilot.git
+cd careerpilot
+```
+
+### 2. Configure Environment Variables
+Copy the secure environment template to create your `.env` file:
+```bash
+cp app/.env.example app/.env
+```
+Open `app/.env` and add your Google Gemini API key:
+```ini
+GOOGLE_API_KEY=your_actual_api_key_here
+```
+*(Alternatively, you can authenticate using Google Cloud Platform ADC by running `gcloud auth login --update-adc`)*.
+
+### 3. Run the App
+Launch the Streamlit server:
+```bash
+uv run streamlit run streamlit_app.py
+```
+Open your browser and navigate to **http://localhost:8501**.
+
+### 4. Run Tests
+You can run unit and integration tests using pytest:
+```bash
+uv run pytest tests/
+```
+
+---
+
+## 🐳 Docker Deployment
+
+To containerize and run the application locally or deploy it to a container platform (like Google Cloud Run):
+
+1. **Build the image**:
+   ```bash
+   docker build -t careerpilot-app .
+   ```
+
+2. **Run the container**:
+   ```bash
+   docker run -p 8501:8501 --env-file app/.env careerpilot-app
+   ```
+   Navigate to **http://localhost:8501**.
