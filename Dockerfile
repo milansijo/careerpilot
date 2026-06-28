@@ -16,13 +16,17 @@ FROM python:3.12-slim
 
 RUN pip install --no-cache-dir uv==0.8.13
 
-WORKDIR /code
+# Create non-root user required by Hugging Face Spaces
+RUN useradd -m -u 1000 user
+USER user
+ENV HOME=/home/user
+WORKDIR $HOME/app
 
-COPY ./pyproject.toml ./README.md ./uv.lock* ./
-
-COPY ./app ./app
-COPY ./streamlit_app.py ./streamlit_app.py
-COPY ./.streamlit ./.streamlit
+# Copy files and give ownership to the user
+COPY --chown=user ./pyproject.toml ./README.md ./uv.lock* ./
+COPY --chown=user ./app ./app
+COPY --chown=user ./streamlit_app.py ./streamlit_app.py
+COPY --chown=user ./.streamlit ./.streamlit
 
 RUN uv sync --frozen
 
@@ -32,6 +36,6 @@ ENV COMMIT_SHA=${COMMIT_SHA}
 ARG AGENT_VERSION=0.0.0
 ENV AGENT_VERSION=${AGENT_VERSION}
 
-EXPOSE 8501
+EXPOSE 7860
 
-CMD ["uv", "run", "streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["uv", "run", "streamlit", "run", "streamlit_app.py", "--server.port=7860", "--server.address=0.0.0.0"]
