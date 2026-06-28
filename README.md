@@ -1,3 +1,11 @@
+---
+title: CareerPilot AI
+emoji: 🚀
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8501
+---
 # 🚀 CareerPilot AI — Your Multi-Agent Career Mentor
 
 CareerPilot AI is a modern, polished web application that acts as your personal AI-powered career mentor. By analyzing your resume and comparing it against your desired target profession, CareerPilot AI maps out your exact weekly study plan, resources, and next steps to land the job.
