@@ -50,9 +50,21 @@ CAREER_OPTIONS = [
     "Other (type below)",
 ]
 
+# Upper limit for one whole run (validation + all agents).
+RUN_TIMEOUT_SECONDS = float(os.environ.get("CAREERPILOT_TIMEOUT_SECONDS", "180"))
+
 # ---------------------------------------------------------------------------
 # Runner helper
 # ---------------------------------------------------------------------------
+def event_text(event) -> str:
+    """Return all of an event's text. Gemini may split one reply into several parts."""
+    if not event.content or not event.content.parts:
+        return ""
+    return "".join(
+        part.text for part in event.content.parts if part.text and not part.thought
+    )
+
+
 async def run_agent(resume_path: str, target_career: str, status_container) -> str:
     """Run the CareerPilot multi-agent pipeline and return the final output."""
     import sys
@@ -80,18 +92,15 @@ async def run_agent(resume_path: str, target_career: str, status_container) -> s
     )
 
     status_container.update(label="🔍 Validating target career...", state="running")
-    is_valid = True
+    verdict = ""
     async for event in val_runner.run_async(
         user_id=user_id,
         session_id=val_session.id,
         new_message=val_content,
     ):
-        if event.content and event.content.parts:
-            text = event.content.parts[0].text or ""
-            if "INVALID" in text.upper():
-                is_valid = False
+        verdict += event_text(event)
 
-    if not is_valid:
+    if "INVALID" in verdict.upper():
         status_container.update(label="❌ Invalid Career", state="error")
         raise ValueError(f"No similar job/career found for '{target_career}'. Please enter a valid profession.")
 
@@ -134,13 +143,78 @@ async def run_agent(resume_path: str, target_career: str, status_container) -> s
             # Update the UI status box dynamically!
             status_container.update(label=agent_status_map[event.author], state="running")
             
-        if event.content and event.content.parts:
-            for part in event.content.parts:
-                if part.text:
-                    final_text = part.text  # keep the last text output
+        # Only the planner writes the final report
+        if event.author == "planner_summarizer":
+            final_text += event_text(event)
+
+    if not final_text.strip():
+        status_container.update(label="❌ No career plan generated", state="error")
+        raise ValueError("The AI returned an empty career plan. Please try again.")
 
     status_container.update(label="✅ Career Plan Generated Successfully!", state="complete")
     return final_text
+
+
+def plan_to_pdf(plan: str) -> bytes | None:
+    """Render the Markdown plan as a PDF, or return None if rendering fails.
+
+    The plan can contain text injected through a resume, so nothing it references
+    may be loaded: raw HTML is shown as text and images become their alt text.
+    """
+    import io
+    import re
+
+    import markdown
+    from markdown.treeprocessors import Treeprocessor
+    from xhtml2pdf import pisa
+
+    class ImagesToAltText(Treeprocessor):
+        def run(self, root):
+            for img in list(root.iter("img")):
+                alt = img.get("alt", "")
+                img.attrib.clear()
+                img.tag = "span"
+                img.text = alt
+
+    md = markdown.Markdown(extensions=["tables", "fenced_code"])
+    md.preprocessors.deregister("html_block")
+    md.inlinePatterns.deregister("html")
+    # After "inline" (priority 20), which is what creates the img elements
+    md.treeprocessors.register(ImagesToAltText(md), "images_to_alt_text", 15)
+    html_content = md.convert(plan)
+    # Models use <br> inside table cells, and it is harmless
+    html_content = re.sub(r"&lt;br\s*/?&gt;", "<br/>", html_content, flags=re.IGNORECASE)
+
+    styled_html = f"""
+    <html>
+    <head>
+        <style>
+            @page {{ margin: 2cm; }}
+            body {{ font-family: Helvetica, Arial, sans-serif; font-size: 14px; color: #333; line-height: 1.5; }}
+            h1, h2, h3 {{ color: #2c3e50; page-break-after: avoid; }}
+            h1 {{ border-bottom: 2px solid #667eea; padding-bottom: 5px; }}
+            p {{ margin-bottom: 10px; word-wrap: break-word; }}
+            li {{ margin-bottom: 5px; }}
+            table {{ width: 100%; border-collapse: collapse; margin-bottom: 10px; }}
+            th, td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
+            code {{ background-color: #f4f4f4; padding: 2px 4px; border-radius: 4px; font-family: monospace; word-wrap: break-word; }}
+            pre {{ background-color: #f4f4f4; padding: 10px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }}
+        </style>
+    </head>
+    <body>
+        {html_content}
+    </body>
+    </html>
+    """
+
+    pdf_buffer = io.BytesIO()
+    pisa_status = pisa.CreatePDF(
+        styled_html,
+        dest=pdf_buffer,
+        # Second barrier: replace any resource that still gets through with nothing
+        link_callback=lambda uri, rel: "data:text/plain;base64,",
+    )
+    return None if pisa_status.err else pdf_buffer.getvalue()
 
 # ---------------------------------------------------------------------------
 # Input Widgets (Removed st.form so dynamic inputs work instantly)
@@ -168,6 +242,7 @@ if career_choice == "Other (type below)":
 
 st.markdown("<br>", unsafe_allow_html=True)
 submitted = st.button("🚀 Generate My Career Plan", type="primary", use_container_width=True)
+st.caption("This usually takes about a minute, or longer when the AI service is busy.")
 
 # ---------------------------------------------------------------------------
 # Processing & State Management
@@ -183,6 +258,9 @@ if submitted:
     elif career_choice == "Other (type below)" and not target:
         st.error("⚠️ Please enter your target career.")
     else:
+        # Don't leave the previous plan on screen if this run fails
+        st.session_state.career_plan = None
+
         # Save the uploaded PDF to a temp file
         with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
             tmp.write(uploaded_file.read())
@@ -191,20 +269,32 @@ if submitted:
         try:
             # Use st.status for an expandable, updating progress container
             status_container = st.status("Initializing AI agents...", expanded=True)
-            
+
             # Run the agent and pass the status_container so it can update mid-run
-            result = asyncio.run(run_agent(tmp_path, target, status_container))
+            result = asyncio.run(
+                asyncio.wait_for(
+                    run_agent(tmp_path, target, status_container),
+                    timeout=RUN_TIMEOUT_SECONDS,
+                )
+            )
 
             # Save to session state so it survives the download button click rerun
             st.session_state.career_plan = result
 
         except ValueError as e:
             st.error(f"{str(e)}")
+        except asyncio.TimeoutError:
+            status_container.update(label="❌ Timed out", state="error")
+            st.error("⏱️ This took too long, so it was stopped. The AI service is probably busy. Please try again in a minute.")
         except Exception as e:
-            st.error(f"❌ Something went wrong: {str(e)}")
-            st.info("💡 Make sure you have authenticated with Google Cloud:\n\n"
-                    "```bash\ngcloud auth login --update-adc\n"
-                    "gcloud config set project YOUR_PROJECT_ID\n```")
+            status_container.update(label="❌ Something went wrong", state="error")
+            if getattr(e, "code", None) in (429, 503):
+                st.error("⏳ The AI service is busy or its request limit was reached. Please try again in a minute.")
+            else:
+                st.error(f"❌ Something went wrong: {str(e)}")
+                st.info("💡 Make sure you have authenticated with Google Cloud:\n\n"
+                        "```bash\ngcloud auth login --update-adc\n"
+                        "gcloud config set project YOUR_PROJECT_ID\n```")
         finally:
             if os.path.exists(tmp_path):
                 os.unlink(tmp_path)
@@ -215,46 +305,15 @@ if submitted:
 if st.session_state.career_plan:
     st.divider()
     st.markdown("## ✅ Your Personalized Career Plan")
-    st.markdown(st.session_state.career_plan)
+    # A resume can inject image links, which the browser would load and so leak
+    # data to their host. Splitting "![" turns every Markdown image into a link.
+    st.markdown(st.session_state.career_plan.replace("![", "! ["))
 
-    # Convert Markdown to PDF
-    import markdown
-    from xhtml2pdf import pisa
-    import io
-
-    # Convert markdown to html and wrap in basic styling
-    html_content = markdown.markdown(st.session_state.career_plan, extensions=['tables', 'fenced_code'])
-    styled_html = f"""
-    <html>
-    <head>
-        <style>
-            @page {{ margin: 2cm; }}
-            body {{ font-family: Helvetica, Arial, sans-serif; font-size: 14px; color: #333; line-height: 1.5; }}
-            h1, h2, h3 {{ color: #2c3e50; page-break-after: avoid; }}
-            h1 {{ border-bottom: 2px solid #667eea; padding-bottom: 5px; }}
-            p {{ margin-bottom: 10px; word-wrap: break-word; }}
-            li {{ margin-bottom: 5px; }}
-            table {{ width: 100%; border-collapse: collapse; margin-bottom: 10px; }}
-            th, td {{ border: 1px solid #ddd; padding: 8px; text-align: left; }}
-            code {{ background-color: #f4f4f4; padding: 2px 4px; border-radius: 4px; font-family: monospace; word-wrap: break-word; }}
-            pre {{ background-color: #f4f4f4; padding: 10px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word; }}
-        </style>
-    </head>
-    <body>
-        {html_content}
-    </body>
-    </html>
-    """
-
-    pdf_buffer = io.BytesIO()
-    pisa_status = pisa.CreatePDF(
-        styled_html, dest=pdf_buffer
-    )
-
-    if not pisa_status.err:
+    pdf_data = plan_to_pdf(st.session_state.career_plan)
+    if pdf_data:
         st.download_button(
             label="📥 Download Career Plan (PDF)",
-            data=pdf_buffer.getvalue(),
+            data=pdf_data,
             file_name="CareerPilot_Plan.pdf",
             mime="application/pdf",
             type="primary"

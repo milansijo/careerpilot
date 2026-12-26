@@ -67,7 +67,9 @@ from app.tools import parse_resume_pdf
 # ---------------------------------------------------------------------------
 MODEL = Gemini(
     model="gemini-flash-lite-latest",
-    retry_options=types.HttpRetryOptions(attempts=10),
+    # Waits of 1, 2, 4, 8 and 15s: rides out short 503 spikes without leaving
+    # the user waiting for minutes on each agent.
+    retry_options=types.HttpRetryOptions(attempts=6, max_delay=15),
 )
 
 # ---------------------------------------------------------------------------
