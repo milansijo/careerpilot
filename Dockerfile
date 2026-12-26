@@ -12,6 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+FROM node:24-slim AS frontend
+
+WORKDIR /frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend ./
+RUN npm run build
+
+
 FROM python:3.12-slim
 
 RUN pip install --no-cache-dir uv==0.8.13
@@ -25,8 +34,7 @@ WORKDIR $HOME/app
 # Copy files and give ownership to the user
 COPY --chown=user ./pyproject.toml ./README.md ./uv.lock* ./
 COPY --chown=user ./app ./app
-COPY --chown=user ./streamlit_app.py ./streamlit_app.py
-COPY --chown=user ./.streamlit ./.streamlit
+COPY --from=frontend --chown=user /frontend/dist ./frontend/dist
 
 RUN uv sync --frozen
 
@@ -38,4 +46,4 @@ ENV AGENT_VERSION=${AGENT_VERSION}
 
 EXPOSE 7860
 
-CMD ["uv", "run", "streamlit", "run", "streamlit_app.py", "--server.port=7860", "--server.address=0.0.0.0", "--server.enableCORS=false", "--server.enableXsrfProtection=false"]
+CMD ["uv", "run", "uvicorn", "app.server:api", "--host", "0.0.0.0", "--port", "7860"]

@@ -17,6 +17,7 @@ from google.adk import runners
 from google.genai import types
 from pydantic import ValidationError
 from starlette.datastructures import UploadFile
+from starlette.staticfiles import StaticFiles
 
 from app.agent import validator_agent
 from app.courses import find_course
@@ -242,3 +243,8 @@ async def post_plan(request: Request) -> StreamingResponse:
     return StreamingResponse(
         plan_messages(resume, job), media_type="application/x-ndjson"
     )
+
+
+frontend = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
+if os.path.isdir(frontend):
+    api.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")
