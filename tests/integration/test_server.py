@@ -329,6 +329,23 @@ def test_busy_service_is_explained(pipeline, code):
     assert "busy" in error and "SECRET" not in error
 
 
+def test_the_daily_limit_is_explained(pipeline):
+    pipeline.error = errors.APIError(
+        429,
+        {
+            "error": {
+                "message": "SECRET",
+                "details": [
+                    {"violations": [{"quotaId": "GenerateRequestsPerDay-FreeTier"}]},
+                    {"retryDelay": "46648s"},
+                ],
+            }
+        },
+    )
+    error = messages(post())[-1]["error"]
+    assert "about 13 hours" in error and "SECRET" not in error
+
+
 def test_unexpected_errors_are_not_leaked(pipeline):
     pipeline.error = RuntimeError("SECRET")
     error = messages(post())[-1]["error"]

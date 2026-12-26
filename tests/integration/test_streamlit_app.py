@@ -166,6 +166,24 @@ def test_busy_model_is_explained_without_login_advice(app, pipeline, code):
     assert not app.info
 
 
+def test_the_daily_limit_is_explained(app, pipeline):
+    pipeline.error = errors.APIError(
+        429,
+        {
+            "error": {
+                "message": "SECRET",
+                "details": [
+                    {"violations": [{"quotaId": "GenerateRequestsPerDay-FreeTier"}]},
+                    {"retryDelay": "46648s"},
+                ],
+            }
+        },
+    )
+    generate(app)
+    assert "about 13 hours" in app.error[0].value
+    assert "SECRET" not in app.error[0].value
+
+
 def test_expected_wait_is_shown(app):
     assert any("about a minute" in c.value for c in app.caption)
 

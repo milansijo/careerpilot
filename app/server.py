@@ -21,6 +21,7 @@ from starlette.staticfiles import StaticFiles
 
 from app.agent import validator_agent
 from app.courses import find_course
+from app.limits import explain_limit
 from app.web_agent import CareerPlan, Resource, web_pipeline
 
 logger = logging.getLogger(__name__)
@@ -178,8 +179,8 @@ def explain(error: Exception) -> str:
         return str(error)
     if isinstance(error, TimeoutError | asyncio.TimeoutError):
         return "This took too long, so it was stopped. The AI service is probably busy. Try again in a minute."
-    if getattr(error, "code", None) in (429, 503):
-        return "The AI service is busy or its request limit was reached. Try again in a minute."
+    if limit := explain_limit(error):
+        return limit
     if isinstance(error, ValidationError):
         # Without the traceback, which would quote the user's plan
         logger.error("The plan did not match the schema (%d errors)", error.error_count())

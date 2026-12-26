@@ -18,7 +18,7 @@ Several agents work one after another, built with the **Google Agent Development
 | **Resume** | Required | Optional: complete beginners only choose a job |
 | **Courses** | Suggested by the AI | Chosen from a list of free courses, linked to their own websites |
 | **Plans are kept** | Until you close the page, or as a PDF | In your browser |
-| **Included in the Docker image** | Yes | No, it runs locally for now |
+| **Online and in the Docker image** | No, it runs locally | Yes, on [Hugging Face](https://huggingface.co/spaces/milaa1/careerpilot1) |
 
 ---
 
@@ -82,6 +82,7 @@ careerpilot/
 │   ├── .env.example           # Template for your API key
 │   ├── agent.py               # Agents of the Streamlit app, and the job check
 │   ├── tools.py               # PDF parser tool
+│   ├── limits.py              # Explains Gemini's request limits to the user
 │   ├── style.css              # Styles of the Streamlit app
 │   ├── web_agent.py           # Agents of the React page
 │   ├── server.py              # API of the React page
@@ -93,7 +94,7 @@ careerpilot/
 │   ├── integration/           # Streamlit, API and live agent tests
 │   └── unit/                  # Unit tests
 ├── .dockerignore              # Keeps your API key out of the image
-├── Dockerfile                 # Image of the Streamlit app
+├── Dockerfile                 # Image of the React page and its API
 ├── pyproject.toml             # Python dependencies
 └── streamlit_app.py           # Streamlit app
 ```
@@ -143,6 +144,8 @@ npm run dev
 ```
 Open **http://localhost:5173**.
 
+The API can also serve the page by itself, as it does online. Run `npm run build` in `frontend`, restart the API and open **http://localhost:8000**. Build again after each change to the page.
+
 ### 5. Run the tests
 ```bash
 uv run pytest tests/
@@ -166,7 +169,7 @@ Some sites block automatic checks. The command lists those, so that you can open
 
 ## ⏱️ Limits
 
-- Each plan takes at least 6 Gemini requests, so the free tier's limit per minute is reached after a few plans in a row.
+- Each plan takes at least 6 Gemini requests. The free tier limits requests per minute and per day. In December 2026 the daily limit was 500, or about 80 plans, shared by everyone who uses the same key.
 - The AI writes every new plan from scratch, so two plans for the same resume can differ.
 - `CAREERPILOT_TIMEOUT_SECONDS` changes the 3-minute limit for one plan.
 
@@ -174,7 +177,7 @@ Some sites block automatic checks. The command lists those, so that you can open
 
 ## 🐳 Docker Deployment
 
-The image contains the Streamlit app only. It is also what runs on Hugging Face Spaces.
+The image contains the React page and its API, not the Streamlit app. The same image runs on Hugging Face Spaces, where the key belongs in the Space settings, as a secret named `GOOGLE_API_KEY`.
 
 1. **Build the image**:
    ```bash

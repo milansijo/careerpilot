@@ -19,6 +19,8 @@ nest_asyncio.apply()
 
 import streamlit as st
 
+from app.limits import explain_limit
+
 # ---------------------------------------------------------------------------
 # Page config
 # ---------------------------------------------------------------------------
@@ -519,9 +521,8 @@ if submitted and uploaded_file and target:
     except asyncio.TimeoutError:
         error = "This took too long, so it was stopped. The AI service is probably busy. Try again in a minute."
     except Exception as e:
-        if getattr(e, "code", None) in (429, 503):
-            error = "The AI service is busy or its request limit was reached. Try again in a minute."
-        else:
+        error = explain_limit(e)
+        if not error:
             error = "Something went wrong while creating your plan. Try again."
             details = str(e)
     finally:
