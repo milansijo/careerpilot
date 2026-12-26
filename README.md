@@ -44,7 +44,7 @@ graph TD
 - **Double-Agent Safeguard**: Pre-validates user inputs with LLM validation.
 - **Smart Parsing**: Automated extraction of text content from PDF files.
 - **Tailored Roadmap**: Real week-by-week milestones including free platforms (Coursera, YouTube, freeCodeCamp) and a final capstone project.
-- **Interactive UI**: Responsive and clean dark-themed Streamlit UI.
+- **Interactive UI**: Two-pane Streamlit workspace with live progress, for desktop and phones.
 - **PDF Generation**: Live rendering of your generated career plan to a styled PDF using `xhtml2pdf`.
 - **Security Hardened**: Path injection protection on file parsing and zero exposure of internal APIs.
 
@@ -55,10 +55,11 @@ graph TD
 ```text
 careerpilot/
 ├── .streamlit/
-│   └── config.toml            # Custom dark UI styling theme
+│   └── config.toml            # Colours, fonts and server settings
 ├── app/
 │   ├── .env.example           # Secure template environment config
 │   ├── agent.py               # Root pipeline agent & validator agent
+│   ├── style.css              # Page layout and custom UI parts
 │   └── tools.py               # PDF parser tool (with path injection protection)
 ├── tests/
 │   ├── eval/                  # Agent evaluation datasets and configs

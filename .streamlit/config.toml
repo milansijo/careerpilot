@@ -1,10 +1,19 @@
 [theme]
-base="dark"
-primaryColor="#764ba2"
-backgroundColor="#1a1a3e"
-secondaryBackgroundColor="#24243e"
-textColor="#e0e0ff"
-font="sans serif"
+base = "light"
+primaryColor = "#2142D9"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5F9"
+textColor = "#181C27"
+borderColor = "#D5DAE4"
+linkColor = "#2142D9"
+showWidgetBorder = true
+baseRadius = "8px"
+font = "Onest:https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap, sans-serif"
+headingFontSizes = ["2.5rem", "1.5rem", "1.125rem", "1rem", "1rem", "1rem"]
+headingFontWeights = [650, 650, 600, 600, 600, 600]
+
+[client]
+toolbarMode = "minimal"
 
 [server]
 enableCORS = false

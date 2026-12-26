@@ -319,7 +319,7 @@ requires-dist = [
     { name = "opentelemetry-instrumentation-google-genai", specifier = ">=0.1.0,<1.0.0" },
     { name = "pymupdf", specifier = ">=1.24.0" },
     { name = "ruff", marker = "extra == 'lint'", specifier = ">=0.4.6,<1.0.0" },
-    { name = "streamlit", specifier = ">=1.38.0" },
+    { name = "streamlit", specifier = ">=1.58.0" },
     { name = "ty", marker = "extra == 'lint'", specifier = ">=0.0.1a0" },
     { name = "xhtml2pdf", specifier = ">=0.2.17" },
 ]
