@@ -8,15 +8,23 @@ app_port: 7860
 ---
 # 🚀 CareerPilot AI — Your Multi-Agent Career Mentor
 
-CareerPilot AI is a modern, polished web application that acts as your personal AI-powered career mentor. By analyzing your resume and comparing it against your desired target profession, CareerPilot AI maps out your exact weekly study plan, resources, and next steps to land the job.
+CareerPilot AI is an AI career mentor. It reads your resume, compares it with the job you want, and writes a week-by-week study plan with courses, tasks and a final project.
 
-It uses a highly cooperative, sequential multi-agent workflow powered by the **Google Agent Development Kit (ADK)**, **Gemini**, and **Streamlit**.
+Several agents work one after another, built with the **Google Agent Development Kit (ADK)** and **Gemini**. There are two ways to use them:
+
+| | Streamlit app | React page |
+|---|---|---|
+| **You get** | A written career plan, also as a PDF | An interactive plan with weeks, tasks to tick off and course links |
+| **Resume** | Required | Optional: complete beginners only choose a job |
+| **Courses** | Suggested by the AI | Chosen from a list of free courses, linked to their own websites |
+| **Plans are kept** | Until you close the page, or as a PDF | In your browser |
+| **Included in the Docker image** | Yes | No, it runs locally for now |
 
 ---
 
 ## 🗺️ Agent Workflow & Architecture
 
-The backend coordinates a sequence of dedicated AI agents, passing structured outputs down the line:
+Each agent passes its notes on to the next one:
 
 ```mermaid
 graph TD
@@ -27,26 +35,41 @@ graph TD
     Gap --> Recommender[📚 Course Recommender Agent]
     Recommender --> Roadmap[🗺️ Roadmap Generator Agent]
     Roadmap --> Summarizer[✨ Planner Summarizer Agent]
-    Summarizer --> Output([🚀 Personalized Career Plan & PDF])
+    Roadmap --> Writer[🧩 Plan Writer Agent]
+    Summarizer --> Output([Streamlit app: career plan & PDF])
+    Writer --> Page([React page: interactive plan])
 ```
 
 1. **Career Validator Agent**: Ensures the user's input represents a real, valid profession (rejecting invalid/joke careers like "Superhero" early).
 2. **Resume Analyzer Agent**: Parses the uploaded PDF to identify current skills, projects, and education.
 3. **Skill Gap Agent**: Cross-references the parsed resume with target career industry standards.
-4. **Course Recommender Agent**: Identifies specific free or affordable learning resources for missing skills.
+4. **Course Recommender Agent**: Finds learning resources for the missing skills. For the React page, it only chooses from [`app/courses.txt`](app/courses.txt).
 5. **Roadmap Generator Agent**: Designs a logical, week-by-week progress path with milestone objectives.
-6. **Planner Summarizer Agent**: Consolidates all data into a polished, encouraging Markdown document.
+6. **Planner Summarizer Agent** (Streamlit): Turns everything into one Markdown report.
+7. **Plan Writer Agent** (React): Returns the plan as structured data, which the server checks before the page shows it.
+
+The Streamlit pipeline is in `app/agent.py`. The React page uses adapted copies of the same agents, in `app/web_agent.py`.
 
 ---
 
 ## ✨ Features
 
-- **Double-Agent Safeguard**: Pre-validates user inputs with LLM validation.
-- **Smart Parsing**: Automated extraction of text content from PDF files.
-- **Tailored Roadmap**: Real week-by-week milestones including free platforms (Coursera, YouTube, freeCodeCamp) and a final capstone project.
-- **Interactive UI**: Two-pane Streamlit workspace with live progress, for desktop and phones.
-- **PDF Generation**: Live rendering of your generated career plan to a styled PDF using `xhtml2pdf`.
-- **Security Hardened**: Path injection protection on file parsing and zero exposure of internal APIs.
+**Both**
+- **Job check**: Stops early if the job isn't a real one.
+- **Resume parsing**: Reads the text of a PDF resume. Scans and photos don't work.
+- **Live progress**: Shows which agent is working, and stops a run after 3 minutes.
+
+**React page**
+- **Beginner to advanced**: Plans for about 8 hours a week, usually 8 to 16 weeks, that end with a final project.
+- **Free courses with direct links**: Every course and task links to a site on the checked list. Some sites need a free account.
+- **Licence notice**: Says so when a job, such as nursing, also needs a degree or licence.
+- **My plans**: Keeps your plans and ticked tasks in this browser. The same resume and job reopen the same plan, and you can ask for a different one.
+
+**Streamlit app**
+- **PDF export**: Downloads the plan as a styled PDF, made with `xhtml2pdf`.
+
+### 🔒 Privacy
+The text of your resume is sent to Google Gemini to make the plan. The React page and its server don't store the resume: the browser keeps only the plan, the file name and a fingerprint of the file.
 
 ---
 
@@ -54,20 +77,25 @@ graph TD
 
 ```text
 careerpilot/
-├── .streamlit/
-│   └── config.toml            # Colours, fonts and server settings
+├── .streamlit/config.toml     # Streamlit colours, fonts and server settings
 ├── app/
-│   ├── .env.example           # Secure template environment config
-│   ├── agent.py               # Root pipeline agent & validator agent
-│   ├── style.css              # Page layout and custom UI parts
-│   └── tools.py               # PDF parser tool (with path injection protection)
+│   ├── .env.example           # Template for your API key
+│   ├── agent.py               # Agents of the Streamlit app, and the job check
+│   ├── tools.py               # PDF parser tool
+│   ├── style.css              # Styles of the Streamlit app
+│   ├── web_agent.py           # Agents of the React page
+│   ├── server.py              # API of the React page
+│   ├── courses.txt            # List of free courses, editable by hand
+│   └── courses.py             # Reads the list and checks its links
+├── frontend/                  # React page (TypeScript, Vite, Tailwind CSS)
 ├── tests/
 │   ├── eval/                  # Agent evaluation datasets and configs
-│   ├── integration/           # Pipeline tests
+│   ├── integration/           # Streamlit, API and live agent tests
 │   └── unit/                  # Unit tests
-├── Dockerfile                 # Multi-stage Docker config for Streamlit
-├── pyproject.toml             # Project dependency manifest
-└── streamlit_app.py           # Streamlit Web App entrypoint
+├── .dockerignore              # Keeps your API key out of the image
+├── Dockerfile                 # Image of the Streamlit app
+├── pyproject.toml             # Python dependencies
+└── streamlit_app.py           # Streamlit app
 ```
 
 ---
@@ -75,11 +103,13 @@ careerpilot/
 ## 🛠️ Local Development & Installation
 
 ### Prerequisites
-Make sure you have [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, which handles dependencies automatically.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and the dependencies
+- A [Gemini API key](https://aistudio.google.com/apikey)
+- [Node.js](https://nodejs.org/) 24, only for the React page
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/careerpilot.git
+git clone https://github.com/milansijo/careerpilot.git
 cd careerpilot
 ```
 
@@ -94,24 +124,57 @@ GOOGLE_API_KEY=your_actual_api_key_here
 ```
 *(Alternatively, you can authenticate using Google Cloud Platform ADC by running `gcloud auth login --update-adc`)*.
 
-### 3. Run the App
-Launch the Streamlit server:
+### 3. Run the Streamlit app
 ```bash
 uv run streamlit run streamlit_app.py
 ```
-Open your browser and navigate to **http://localhost:8501**.
+Open **http://localhost:8501**.
 
-### 4. Run Tests
-You can run unit and integration tests using pytest:
+### 4. Run the React page
+Start the API:
+```bash
+uv run uvicorn app.server:api --port 8000
+```
+In a second terminal, start the page:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open **http://localhost:5173**.
+
+### 5. Run the tests
 ```bash
 uv run pytest tests/
 ```
+This includes one live test that needs your API key and calls Gemini. To skip it, add `--ignore=tests/integration/test_agent.py`.
+
+Tests of the React page:
+```bash
+cd frontend
+npm test
+```
+
+### 6. Change the course list
+Edit `app/courses.txt`, restart the API, then check that every link still opens:
+```bash
+uv run python -m app.courses
+```
+Some sites block automatic checks. The command lists those, so that you can open them in a browser.
+
+---
+
+## ⏱️ Limits
+
+- Each plan takes at least 6 Gemini requests, so the free tier's limit per minute is reached after a few plans in a row.
+- The AI writes every new plan from scratch, so two plans for the same resume can differ.
+- `CAREERPILOT_TIMEOUT_SECONDS` changes the 3-minute limit for one plan.
 
 ---
 
 ## 🐳 Docker Deployment
 
-To containerize and run the application locally or deploy it to a container platform (like Google Cloud Run):
+The image contains the Streamlit app only. It is also what runs on Hugging Face Spaces.
 
 1. **Build the image**:
    ```bash
@@ -120,6 +183,8 @@ To containerize and run the application locally or deploy it to a container plat
 
 2. **Run the container**:
    ```bash
-   docker run -p 8501:8501 --env-file app/.env careerpilot-app
+   docker run -p 7860:7860 --env-file app/.env careerpilot-app
    ```
-   Navigate to **http://localhost:8501**.
+   Open **http://localhost:7860**.
+
+Your key in `app/.env` is not copied into the image, because `.dockerignore` leaves it out. `--env-file` passes it in when the container starts.

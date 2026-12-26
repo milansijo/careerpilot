@@ -1,0 +1,15 @@
+# Secrets: pass them when you run the container, with --env-file app/.env
+**/.env
+**/.env.*
+!**/.env.example
+.streamlit/secrets.toml
+
+# Not needed in the image
+.git
+.venv
+**/__pycache__
+**/node_modules
+frontend
+tests
+*.mp4
+*.pdf
