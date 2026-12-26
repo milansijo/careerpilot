@@ -1,0 +1,227 @@
+# Free courses and materials that a plan may use. The agents can only choose from this list.
+# After changing it, check every link with: uv run python -m app.courses
+#
+# id | level | size (short: hours, medium: about a week, long: several weeks) | name | by | link | covers
+
+# Programming and computer science
+fcc-python | beginner | long | Python Programming Fundamentals | freeCodeCamp | https://www.freecodecamp.org/learn/python-programming-fundamentals/ | Python basics, practice projects
+fcc-csharp | beginner | long | Foundational C# with Microsoft | freeCodeCamp | https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/ | C#, .NET basics
+cs50x | beginner | long | CS50x: Introduction to Computer Science | Harvard | https://cs50.harvard.edu/x/ | programming basics, C, Python, algorithms, memory
+cs50-python | beginner | long | CS50P: Introduction to Programming with Python | Harvard | https://cs50.harvard.edu/python/ | Python basics, functions, testing, files, object-oriented programming
+python-tutorial | beginner | medium | The Python Tutorial | Python.org | https://docs.python.org/3/tutorial/ | Python language reference tutorial
+kaggle-python | beginner | short | Python | Kaggle Learn | https://www.kaggle.com/learn/python | Python basics for data work
+automate-boring | beginner | medium | Automate the Boring Stuff with Python | Al Sweigart | https://automatetheboringstuff.com/ | Python scripting, files, spreadsheets, automation
+java-mooc | beginner | long | Java Programming I and II | University of Helsinki | https://java-programming.mooc.fi/ | Java, object-oriented programming, testing
+go-tour | beginner | short | A Tour of Go | Go.dev | https://go.dev/tour/ | Go language, concurrency
+rust-book | intermediate | long | The Rust Programming Language | Rust | https://doc.rust-lang.org/book/ | Rust, memory safety, systems programming
+exercism | beginner | medium | Coding exercises in 70+ languages | Exercism | https://exercism.org/tracks | coding practice in Python, Java, Go, JavaScript, C#, Kotlin, Swift
+missing-semester | beginner | medium | The Missing Semester of Your CS Education | MIT | https://missing.csail.mit.edu/ | shell, Git, debugging, developer tools
+pro-git | beginner | medium | Pro Git | Git | https://git-scm.com/book/en/v2 | Git, branching, team workflows
+github-skills | beginner | short | GitHub Skills | GitHub | https://learn.github.com/skills | GitHub, pull requests, GitHub Actions
+mit-algorithms | intermediate | long | Introduction to Algorithms (6.006) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ | algorithms, data structures, graphs, dynamic programming
+neetcode | intermediate | long | Coding interview roadmap | NeetCode | https://neetcode.io/roadmap | algorithm practice, coding interviews
+mit-design-algorithms | advanced | long | Design and Analysis of Algorithms (6.046J) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ | advanced algorithms, optimisation, complexity
+mit-software-construction | intermediate | long | Software Construction (6.005) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/ | clean code, testing, specifications, concurrency
+refactoring-guru | intermediate | medium | Design patterns | Refactoring.Guru | https://refactoring.guru/design-patterns | design patterns, code structure
+system-design-primer | advanced | long | The System Design Primer | Donne Martin | https://github.com/donnemartin/system-design-primer | scalability, system design, architecture interviews
+mit-distributed | advanced | long | Distributed Systems (6.5840) | MIT | https://pdos.csail.mit.edu/6.824/ | distributed systems, replication, consensus, fault tolerance
+ostep | advanced | long | Operating Systems: Three Easy Pieces | University of Wisconsin | https://pages.cs.wisc.edu/~remzi/OSTEP/ | operating systems, processes, memory, storage
+
+# Web
+fcc-web-design | beginner | long | Web Design with HTML, CSS, and JavaScript | freeCodeCamp | https://www.freecodecamp.org/learn/html-css-javascript/ | HTML, CSS, JavaScript, responsive pages
+fcc-frontend | intermediate | long | Front-End Development Libraries | freeCodeCamp | https://www.freecodecamp.org/learn/front-end-development-libraries-v9/ | React, CSS frameworks, TypeScript, testing
+mdn-learn | beginner | long | Learn web development | MDN | https://developer.mozilla.org/en-US/docs/Learn_web_development | HTML, CSS, JavaScript, accessibility
+javascript-info | intermediate | long | The Modern JavaScript Tutorial | JavaScript.info | https://javascript.info/ | JavaScript in depth, async, DOM
+odin-foundations | beginner | long | Foundations | The Odin Project | https://www.theodinproject.com/paths/foundations/courses/foundations | web development basics, Git, HTML, CSS, JavaScript
+odin-fullstack | intermediate | long | Full Stack JavaScript | The Odin Project | https://www.theodinproject.com/paths/full-stack-javascript | React, Node.js, databases, full-stack projects
+react-learn | intermediate | medium | Learn React | React | https://react.dev/learn | React components, state, effects
+typescript-handbook | intermediate | medium | The TypeScript Handbook | TypeScript | https://www.typescriptlang.org/docs/handbook/intro.html | TypeScript, types
+fullstack-open | advanced | long | Full Stack Open | University of Helsinki | https://fullstackopen.com/en/ | React, Node.js, GraphQL, TypeScript, testing, CI/CD, containers
+nextjs-learn | intermediate | medium | Learn Next.js | Vercel | https://nextjs.org/learn | Next.js, server rendering, full-stack React
+webdev-performance | advanced | medium | Learn Performance | web.dev | https://web.dev/learn/performance | web performance, loading, Core Web Vitals
+webdev-accessibility | intermediate | medium | Learn Accessibility | web.dev | https://web.dev/learn/accessibility | web accessibility, inclusive design
+
+# Backend and databases
+fcc-backend | intermediate | long | Back-End Development and APIs | freeCodeCamp | https://www.freecodecamp.org/learn/back-end-development-and-apis-v9/ | Node.js, Express, APIs
+fcc-databases | beginner | long | Relational Databases | freeCodeCamp | https://www.freecodecamp.org/learn/relational-databases-v9/ | PostgreSQL, Bash, Git, SQL projects
+redis-start | intermediate | short | Redis quick starts | Redis | https://redis.io/docs/latest/develop/get-started/ | Redis, caching
+pgexercises | intermediate | medium | PostgreSQL Exercises | PGExercises | https://pgexercises.com/ | SQL practice, joins, aggregates, window functions, recursive queries
+kafka-courses | advanced | medium | Apache Kafka and Flink courses | Confluent Developer | https://developer.confluent.io/courses/ | event streaming, Kafka, Flink
+dbt-guides | advanced | medium | dbt guides | dbt Labs | https://docs.getdbt.com/guides | analytics engineering, data modelling, testing data
+spark-sql | intermediate | medium | Getting started with Spark SQL | Apache Spark | https://spark.apache.org/docs/latest/sql-getting-started.html | Spark, large datasets
+cs50-web | intermediate | long | CS50W: Web Programming with Python and JavaScript | Harvard | https://cs50.harvard.edu/web/ | Django, SQL, APIs, testing, CI/CD
+fastapi-tutorial | intermediate | medium | FastAPI Tutorial | FastAPI | https://fastapi.tiangolo.com/tutorial/ | Python APIs, validation, authentication
+django-tutorial | intermediate | medium | Django tutorial | Django | https://docs.djangoproject.com/en/stable/intro/tutorial01/ | Django, web backend, models
+node-learn | beginner | medium | Learn Node.js | Node.js | https://nodejs.org/learn/getting-started/introduction-to-nodejs | Node.js, server-side JavaScript
+spring-guides | intermediate | medium | Spring guides | Spring | https://spring.io/guides | Java, Spring Boot, REST services
+microservices-io | advanced | medium | Microservice architecture patterns | Chris Richardson | https://microservices.io/patterns/ | microservices, sagas, data consistency
+mongodb-university | beginner | medium | MongoDB courses | MongoDB University | https://learn.mongodb.com/ | MongoDB, NoSQL, data modelling
+sqlbolt | beginner | short | SQL lessons and exercises | SQLBolt | https://sqlbolt.com/ | SQL basics, queries, joins
+cs50-sql | intermediate | long | CS50 SQL: Introduction to Databases with SQL | Harvard | https://cs50.harvard.edu/sql/ | SQL, database design, indexes, transactions
+postgres-tutorial | intermediate | medium | PostgreSQL Tutorial | PostgreSQL | https://www.postgresql.org/docs/current/tutorial.html | PostgreSQL, transactions, window functions
+use-the-index | advanced | medium | Use The Index, Luke | Markus Winand | https://use-the-index-luke.com/ | SQL performance, indexing, query tuning
+
+# Data analysis
+kaggle-intro-sql | beginner | short | Intro to SQL | Kaggle Learn | https://www.kaggle.com/learn/intro-to-sql | SQL basics, BigQuery
+kaggle-advanced-sql | intermediate | short | Advanced SQL | Kaggle Learn | https://www.kaggle.com/learn/advanced-sql | joins, analytic functions, nested data, efficient queries
+thoughtspot-sql | intermediate | medium | SQL Tutorial for Data Analysis | ThoughtSpot | https://www.thoughtspot.com/sql-tutorial | SQL for analysis, window functions, subqueries, analytics cases
+kaggle-pandas | beginner | short | Pandas | Kaggle Learn | https://www.kaggle.com/learn/pandas | pandas, grouping, filtering
+kaggle-cleaning | intermediate | short | Data Cleaning | Kaggle Learn | https://www.kaggle.com/learn/data-cleaning | missing values, dates, inconsistent data
+kaggle-visualization | beginner | short | Data Visualization | Kaggle Learn | https://www.kaggle.com/learn/data-visualization | charts, Seaborn
+fcc-data-analysis | intermediate | long | Data Analysis with Python | freeCodeCamp | https://www.freecodecamp.org/learn/data-analysis-with-python/ | NumPy, pandas, analysis projects
+python-data-science-handbook | intermediate | long | Python Data Science Handbook | Jake VanderPlas | https://jakevdp.github.io/PythonDataScienceHandbook/ | NumPy, pandas, Matplotlib, scikit-learn
+r4ds | beginner | long | R for Data Science | Hadley Wickham and others | https://r4ds.hadley.nz/ | R, tidyverse, data wrangling, plots
+excel-foundations | beginner | medium | Excel: Foundations | LearnFree | https://www.learnfree.org/series/excel-foundations | Excel, formulas, pivot tables, charts
+powerbi-learn | beginner | medium | Get started with Microsoft data analytics | Microsoft Learn | https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/ | Power BI, data analytics basics
+powerbi-model | intermediate | medium | Model data with Power BI | Microsoft Learn | https://learn.microsoft.com/en-us/training/paths/model-data-power-bi/ | Power BI data models, DAX
+tableau-training | beginner | short | Tableau training videos | Tableau | https://www.tableau.com/learn/training | Tableau, dashboards
+fundamentals-dataviz | intermediate | medium | Fundamentals of Data Visualization | Claus O. Wilke | https://clauswilke.com/dataviz/ | choosing charts, visual design of data
+kaggle-datasets | beginner | short | Datasets for your own projects | Kaggle | https://www.kaggle.com/datasets | real datasets, portfolio projects
+kaggle-competitions | advanced | long | Competitions | Kaggle | https://www.kaggle.com/competitions | machine learning practice, portfolio projects
+google-analytics | beginner | medium | Google Analytics courses | Google Skillshop | https://skillshop.docebosaas.com/learn | web analytics, Google Analytics, Google Ads
+
+# Statistics and maths
+khan-statistics | beginner | long | Statistics and probability | Khan Academy | https://www.khanacademy.org/math/statistics-probability | statistics, probability, hypothesis tests
+openintro-stats | intermediate | long | OpenIntro Statistics | OpenIntro | https://www.openintro.org/book/os/ | inference, regression, study design
+mit-probability | advanced | long | Introduction to Probability and Statistics (18.05) | MIT OpenCourseWare | https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/ | probability, Bayesian inference, statistics
+causal-mixtape | advanced | long | Causal Inference: The Mixtape | Scott Cunningham | https://mixtape.scunning.com/ | causal inference, experiments, difference-in-differences
+causal-python | advanced | long | Causal Inference for the Brave and True | Matheus Facure | https://matheusfacure.github.io/python-causality-handbook/landing-page.html | causal inference in Python, A/B tests
+forecasting | advanced | long | Forecasting: Principles and Practice | Rob Hyndman and George Athanasopoulos | https://otexts.com/fpp3/ | time series, forecasting
+khan-linear-algebra | beginner | long | Linear algebra | Khan Academy | https://www.khanacademy.org/math/linear-algebra | vectors, matrices
+mit-linear-algebra | intermediate | long | Linear Algebra (18.06) | MIT OpenCourseWare | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ | linear algebra for machine learning
+mml-book | advanced | long | Mathematics for Machine Learning | Deisenroth, Faisal and Ong | https://mml-book.github.io/ | maths for machine learning, calculus, probability
+
+# Machine learning and AI
+kaggle-time-series | advanced | short | Time Series | Kaggle Learn | https://www.kaggle.com/learn/time-series | forecasting with machine learning
+kaggle-explainability | advanced | short | Machine Learning Explainability | Kaggle Learn | https://www.kaggle.com/learn/machine-learning-explainability | explaining model results
+kaggle-geospatial | intermediate | short | Geospatial Analysis | Kaggle Learn | https://www.kaggle.com/learn/geospatial-analysis | maps, location data
+kaggle-intro-ml | beginner | short | Intro to Machine Learning | Kaggle Learn | https://www.kaggle.com/learn/intro-to-machine-learning | first models, validation, random forests
+kaggle-intermediate-ml | intermediate | short | Intermediate Machine Learning | Kaggle Learn | https://www.kaggle.com/learn/intermediate-machine-learning | pipelines, cross-validation, XGBoost, leakage
+kaggle-feature-engineering | intermediate | short | Feature Engineering | Kaggle Learn | https://www.kaggle.com/learn/feature-engineering | feature engineering
+google-ml-crash | beginner | medium | Machine Learning Crash Course | Google | https://developers.google.com/machine-learning/crash-course | regression, classification, neural networks, fairness
+sklearn-mooc | intermediate | long | Machine learning in Python with scikit-learn | Inria | https://inria.github.io/scikit-learn-mooc/ | scikit-learn, model selection, evaluation
+islr | intermediate | long | An Introduction to Statistical Learning | James, Witten, Hastie and Tibshirani | https://www.statlearning.com/ | statistical learning, regression, trees
+fastai | intermediate | long | Practical Deep Learning for Coders | fast.ai | https://course.fast.ai/ | deep learning, computer vision, NLP
+pytorch-tutorials | intermediate | medium | Learn the basics of PyTorch | PyTorch | https://docs.pytorch.org/tutorials/beginner/basics/intro.html | PyTorch, training neural networks
+d2l | advanced | long | Dive into Deep Learning | d2l.ai | https://d2l.ai/ | deep learning, attention, transformers
+cs231n | advanced | long | CS231n: Deep Learning for Computer Vision | Stanford | https://cs231n.github.io/ | neural networks, computer vision
+karpathy-zero-hero | advanced | long | Neural Networks: Zero to Hero | Andrej Karpathy | https://karpathy.ai/zero-to-hero.html | backpropagation, language models from scratch
+hf-llm | intermediate | long | LLM Course | Hugging Face | https://huggingface.co/learn/llm-course/chapter1/1 | transformers, language models, fine-tuning
+hf-agents | advanced | medium | AI Agents Course | Hugging Face | https://huggingface.co/learn/agents-course/unit0/introduction | AI agents, tools, frameworks
+spinning-up | advanced | long | Spinning Up in Deep RL | OpenAI | https://spinningup.openai.com/en/latest/ | reinforcement learning
+made-with-ml | advanced | long | Made With ML | Goku Mohandas | https://madewithml.com/ | production machine learning, testing, deployment
+mlops-zoomcamp | advanced | long | MLOps Zoomcamp | DataTalks.Club | https://github.com/DataTalksClub/mlops-zoomcamp | MLOps, experiment tracking, deployment, monitoring
+de-zoomcamp | advanced | long | Data Engineering Zoomcamp | DataTalks.Club | https://github.com/DataTalksClub/data-engineering-zoomcamp | data pipelines, warehouses, Spark, Kafka
+
+# DevOps and cloud
+linux-journey | beginner | medium | Linux Journey | LabEx | https://labex.io/linuxjourney | Linux, command line, networking basics
+docker-start | beginner | short | Get started with Docker containers | Docker | https://docs.docker.com/learn/paths/get-started-with-docker-containers/ | Docker, containers, images
+kubernetes-basics | intermediate | medium | Kubernetes tutorials | Kubernetes | https://kubernetes.io/docs/tutorials/ | Kubernetes, deployments, services
+kubernetes-hard-way | advanced | medium | Kubernetes The Hard Way | Kelsey Hightower | https://github.com/kelseyhightower/kubernetes-the-hard-way | Kubernetes internals, cluster setup
+terraform-tutorials | intermediate | medium | Terraform tutorials | HashiCorp | https://developer.hashicorp.com/terraform/tutorials | infrastructure as code, Terraform
+github-actions | intermediate | medium | GitHub Actions documentation | GitHub | https://docs.github.com/en/actions/get-started/quickstart | CI/CD, automation
+prometheus-start | intermediate | short | Getting started with Prometheus | Prometheus | https://prometheus.io/docs/prometheus/latest/getting_started/ | monitoring, metrics
+google-sre | advanced | long | Site Reliability Engineering | Google | https://sre.google/sre-book/table-of-contents/ | reliability, incident response, monitoring, on-call
+sre-workbook | advanced | long | The Site Reliability Workbook | Google | https://sre.google/workbook/table-of-contents/ | service level objectives, alerting, practical SRE
+azure-fundamentals | beginner | medium | Azure Fundamentals: Describe cloud concepts | Microsoft Learn | https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/ | cloud basics, Azure
+azure-architect | advanced | long | Azure Well-Architected Framework | Microsoft Learn | https://learn.microsoft.com/en-us/azure/well-architected/ | cloud architecture, reliability, cost, security
+aws-architected | advanced | long | AWS Well-Architected Framework | AWS | https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html | cloud architecture, reliability, cost, security
+aws-hands-on | beginner | medium | AWS hands-on tutorials | AWS | https://aws.amazon.com/getting-started/hands-on/ | AWS services, practice
+aws-builders | advanced | medium | Builders' Library | AWS | https://builder.aws.com/learn/topics/builders-library | large-scale systems, operations
+google-architecture | advanced | medium | Cloud Architecture Center | Google Cloud | https://docs.cloud.google.com/architecture | cloud reference architectures
+networking-fundamentals | beginner | medium | Computer Networking: Principles, Protocols and Practice | Olivier Bonaventure | https://beta.computer-networking.info/syllabus/default/index.html | networking, TCP/IP, routing
+
+# Security
+cs50-cyber | beginner | medium | CS50 Cybersecurity | Harvard | https://cs50.harvard.edu/cybersecurity/ | security basics, passwords, networks, privacy
+overthewire | beginner | medium | Bandit wargame | OverTheWire | https://overthewire.org/wargames/bandit/ | Linux, command line, security practice
+owasp-top-ten | intermediate | short | OWASP Top Ten | OWASP | https://owasp.org/projects/top-ten | web application risks
+portswigger | intermediate | long | Web Security Academy | PortSwigger | https://portswigger.net/web-security | web attacks and defences, labs
+mitre-attack | advanced | medium | ATT&CK knowledge base and training | MITRE | https://attack.mitre.org/resources/learn-more-about-attack/training/ | threat detection, attacker techniques
+splunk-free | beginner | medium | Splunk free courses | Splunk | https://www.splunk.com/en_us/training/free-courses/overview.html | log analysis, SIEM
+microsoft-security | intermediate | long | Security operations analyst training | Microsoft Learn | https://learn.microsoft.com/en-us/training/courses/sc-200t00 | threat detection, Microsoft Sentinel, incident response
+nist-csf | intermediate | medium | Cybersecurity Framework | NIST | https://www.nist.gov/cyberframework | security risk, governance
+cryptohack | advanced | medium | Cryptography challenges | CryptoHack | https://cryptohack.org/ | cryptography practice
+mit-security | advanced | long | Computer Systems Security (6.858) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/ | systems security, exploits, defences
+
+# Mobile
+android-compose | beginner | long | Android Basics with Compose | Google | https://developer.android.com/courses/android-basics-compose/course | Android, Kotlin, Jetpack Compose
+android-architecture | advanced | medium | Guide to app architecture | Android Developers | https://developer.android.com/topic/architecture | Android architecture, testing, layers
+kotlin-tour | beginner | short | Kotlin tour | Kotlin | https://kotlinlang.org/docs/kotlin-tour-welcome.html | Kotlin language
+swiftui-100 | beginner | long | 100 Days of SwiftUI | Hacking with Swift | https://www.hackingwithswift.com/100/swiftui | iOS, Swift, SwiftUI
+apple-swiftui | intermediate | medium | SwiftUI tutorials | Apple | https://developer.apple.com/tutorials/swiftui | iOS, SwiftUI
+flutter-learn | beginner | medium | Learn Flutter | Flutter | https://docs.flutter.dev/learn | Flutter, Dart, cross-platform apps
+react-native | intermediate | medium | Get started with React Native | React Native | https://reactnative.dev/docs/getting-started | React Native, cross-platform apps
+
+# Design
+mit-hci | advanced | long | User Interface Design and Implementation (6.831) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/ | usability, prototyping, user testing, interface design
+figma-learn | beginner | short | Figma Design for beginners | Figma | https://help.figma.com/hc/en-us/sections/30880632542743-Figma-Design-for-beginners | Figma, layouts, components, prototypes
+ixdf-literature | beginner | long | The Encyclopedia of Human-Computer Interaction | Interaction Design Foundation | https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed | UX theory, interaction design, usability
+laws-of-ux | beginner | short | Laws of UX | Jon Yablonski | https://lawsofux.com/ | design psychology, usability principles
+nng-articles | intermediate | medium | UX research and design articles | Nielsen Norman Group | https://www.nngroup.com/articles/ | user research, usability testing, information architecture
+nng-research-methods | intermediate | short | When to Use Which User-Experience Research Methods | Nielsen Norman Group | https://www.nngroup.com/articles/which-ux-research-methods/ | user research methods
+govuk-service-manual | advanced | medium | Service Manual | GOV.UK | https://www.gov.uk/service-manual | user research, service design, accessibility, agile delivery
+material-design | intermediate | medium | Material Design 3 | Google | https://m3.material.io/ | design systems, interface components
+apple-hig | advanced | medium | Human Interface Guidelines | Apple | https://developer.apple.com/design/human-interface-guidelines | interface design, platform patterns
+design-systems-atomic | advanced | medium | Atomic Design | Brad Frost | https://atomicdesign.bradfrost.com/table-of-contents/ | design systems, components
+butterick-typography | beginner | short | Practical Typography | Matthew Butterick | https://practicaltypography.com/ | typography
+gimp-tutorials | beginner | medium | GIMP tutorials | GIMP | https://www.gimp.org/tutorials/ | image editing, graphics
+blender-manual | beginner | long | Blender manual and first steps | Blender | https://docs.blender.org/manual/en/latest/getting_started/index.html | 3D modelling, animation
+
+# Product, project and business
+mit-project-management | advanced | long | Project Management (1.040) | MIT OpenCourseWare | https://ocw.mit.edu/courses/1-040-project-management-spring-2009/ | project planning, scheduling, cost and risk
+mit-strategy | advanced | long | Strategic Management I (15.902) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-902-strategic-management-i-fall-2006/ | business strategy, competition
+mit-supply-chain | advanced | long | Supply Chain Planning (15.762J) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/ | supply chain, inventory, logistics
+mit-negotiation | advanced | long | Competitive Decision-Making and Negotiation (15.067) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-067-competitive-decision-making-and-negotiation-spring-2011/ | negotiation, sales, decisions
+mit-marketing | advanced | long | Marketing Management (15.810) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-810-marketing-management-fall-2010/ | marketing strategy, segmentation, pricing
+svpg-articles | intermediate | medium | Product management articles | Silicon Valley Product Group | https://www.svpg.com/articles/ | product discovery, strategy, product teams
+shape-up | advanced | medium | Shape Up | Basecamp | https://basecamp.com/shapeup | product shaping, planning, delivery
+atlassian-agile | beginner | medium | The Agile Coach | Atlassian | https://www.atlassian.com/agile | agile, Scrum, Kanban, roadmaps
+scrum-guide | beginner | short | The Scrum Guide | Schwaber and Sutherland | https://scrumguides.org/scrum-guide.html | Scrum roles and events
+yc-startup-school | beginner | medium | Startup School | Y Combinator | https://www.startupschool.org/ | startups, user interviews, launching
+yc-library | intermediate | medium | Startup Library | Y Combinator | https://www.ycombinator.com/library | product, growth, pricing, fundraising
+mit-product-design | advanced | long | Product Design and Development (15.783J) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/ | product development process
+hubspot-academy | beginner | medium | Free marketing and sales courses | HubSpot Academy | https://academy.hubspot.com/courses | content marketing, email, sales, SEO
+google-seo | beginner | medium | SEO Starter Guide | Google | https://developers.google.com/search/docs/fundamentals/seo-starter-guide | search engine optimisation
+openstax-marketing | intermediate | long | Principles of Marketing | OpenStax | https://openstax.org/details/books/principles-marketing | marketing strategy, pricing, consumer behaviour
+openstax-management | intermediate | long | Principles of Management | OpenStax | https://openstax.org/details/books/principles-management | leadership, teams, planning
+openstax-accounting | beginner | long | Principles of Accounting, Volume 1: Financial Accounting | OpenStax | https://openstax.org/details/books/principles-financial-accounting | bookkeeping, financial statements
+openstax-managerial | intermediate | long | Principles of Accounting, Volume 2: Managerial Accounting | OpenStax | https://openstax.org/details/books/principles-managerial-accounting | budgeting, cost accounting
+openstax-finance | intermediate | long | Principles of Finance | OpenStax | https://openstax.org/details/books/principles-finance | valuation, risk, capital budgeting
+khan-finance | beginner | medium | Finance and capital markets | Khan Academy | https://www.khanacademy.org/economics-finance-domain/core-finance | interest, stocks, financial statements
+mit-finance | advanced | long | Finance Theory I (15.401) | MIT OpenCourseWare | https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/ | valuation, portfolio theory, derivatives
+damodaran | advanced | long | Valuation and corporate finance classes | Aswath Damodaran, NYU | https://pages.stern.nyu.edu/~adamodar/ | company valuation, corporate finance
+openstax-hr | intermediate | long | Organizational Behavior | OpenStax | https://openstax.org/details/books/organizational-behavior | human resources, motivation, culture
+openstax-entrepreneurship | beginner | long | Entrepreneurship | OpenStax | https://openstax.org/details/books/entrepreneurship | starting a business, business models
+
+# Other fields
+openlearn-health | intermediate | long | Free health, sports and psychology courses | OpenLearn, The Open University | https://www.open.edu/openlearn/body-mind | health care, social care, counselling, sport, fitness
+openlearn-education | intermediate | long | Free education and development courses | OpenLearn, The Open University | https://www.open.edu/openlearn/education | teaching, childcare, inclusion
+openlearn-society | intermediate | long | Free society, politics and law courses | OpenLearn, The Open University | https://www.open.edu/openlearn/society | law, policing, criminology, social work, politics
+openlearn-money | intermediate | long | Free money and business courses | OpenLearn, The Open University | https://www.open.edu/openlearn/money-management | business, leadership, finance, project management
+openlearn-languages | beginner | long | Free language courses | OpenLearn, The Open University | https://www.open.edu/openlearn/languages | languages, translation
+openlearn-arts | intermediate | long | Free history and arts courses | OpenLearn, The Open University | https://www.open.edu/openlearn/history-the-arts | creative writing, music, art, history
+openlearn-science | intermediate | long | Free science, maths and technology courses | OpenLearn, The Open University | https://www.open.edu/openlearn/science-maths-technology | science, engineering, maths
+openlearn-nature | intermediate | long | Free nature and environment courses | OpenLearn, The Open University | https://www.open.edu/openlearn/nature-environment | environment, energy, agriculture, animals
+openlearn-digital | beginner | long | Free digital and computing courses | OpenLearn, The Open University | https://www.open.edu/openlearn/digital | digital skills, computing basics
+mit-teaching | advanced | medium | Teaching College-Level Science and Engineering (5.95J) | MIT OpenCourseWare | https://ocw.mit.edu/courses/5-95j-teaching-college-level-science-and-engineering-fall-2015/ | teaching methods, lesson and course design
+mit-mechanics | advanced | long | Mechanics and Materials I (2.001) | MIT OpenCourseWare | https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/ | mechanical engineering, stress, materials
+mit-circuits | advanced | long | Circuits and Electronics (6.002) | MIT OpenCourseWare | https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/ | electrical engineering, circuits, electronics
+mit-structures | advanced | long | Solid Mechanics (1.050) | MIT OpenCourseWare | https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/ | civil engineering, structures
+mit-architecture | intermediate | long | Introduction to Architecture and Environmental Design (4.111) | MIT OpenCourseWare | https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/ | architecture, building design
+mit-biology | intermediate | long | Introductory Biology (7.016) | MIT OpenCourseWare | https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/ | biology, genetics, laboratory science
+openstax-nursing | beginner | long | Fundamentals of Nursing | OpenStax | https://openstax.org/details/books/fundamentals-nursing | nursing, patient care
+openstax-medical-surgical | advanced | long | Medical-Surgical Nursing | OpenStax | https://openstax.org/details/books/medical-surgical-nursing | adult nursing care, clinical judgement
+openstax-pharmacology | intermediate | long | Pharmacology for Nurses | OpenStax | https://openstax.org/details/books/pharmacology | medicines, safe administration
+openstax-anatomy | beginner | long | Anatomy and Physiology 2e | OpenStax | https://openstax.org/details/books/anatomy-and-physiology-2e | human body, health sciences
+khan-health | beginner | long | Health and medicine | Khan Academy | https://www.khanacademy.org/science/health-and-medicine | body systems, diseases
+openstax-psychology | beginner | long | Psychology 2e | OpenStax | https://openstax.org/details/books/psychology-2e | psychology, behaviour, mental health
+openstax-business-law | intermediate | long | Business Law I Essentials | OpenStax | https://openstax.org/details/books/business-law-i-essentials | contracts, business law
+openstax-writing | beginner | long | Writing Guide with Handbook | OpenStax | https://openstax.org/details/books/writing-guide | writing, editing, research
+purdue-owl | beginner | short | Writing resources | Purdue OWL | https://owl.purdue.edu/owl/ | professional writing, citations, resumes
+google-tech-writing | beginner | short | Technical Writing One | Google | https://developers.google.com/tech-writing/one | technical writing
+write-the-docs | advanced | medium | Documentation guide | Write the Docs | https://www.writethedocs.org/guide/ | documentation, docs as code
+khan-physics | beginner | long | Physics library | Khan Academy | https://www.khanacademy.org/science/physics | physics, mechanics, electricity
+
+# Work skills
+github-pages | beginner | short | Quickstart for GitHub Pages | GitHub | https://docs.github.com/en/pages/quickstart | portfolio website, publishing work
+tech-interview-handbook | intermediate | medium | Tech Interview Handbook | Yangshun Tay | https://www.techinterviewhandbook.org/ | technical interviews, resumes, negotiation

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/funnel-sans";
+
+@theme {
+  --font-display: "Funnel Display Variable", system-ui, sans-serif;
+  --font-sans: "Funnel Sans Variable", system-ui, sans-serif;
+
+  --color-sky: #bfd8ff;
+  --color-ink: #111d45;
+  --color-slate: #4a5679;
+  --color-coral: #ff6a4d;
+  --color-butter: #ffe07a;
+  --color-mist: #eef4ff;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  button,
+  label,
+  summary {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
